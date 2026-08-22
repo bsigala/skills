@@ -258,6 +258,10 @@ platform_settings={
         "agent_concurrency_limit": 10,
         "daily_limit": 100
     },
+    "queueing": {
+        "enabled": True,
+        "wait_timeout_seconds": 180
+    },
     "trust_context": "low"
 }
 ```
@@ -272,6 +276,7 @@ platform_settings={
 | `widget` | object | Hosted widget and shareable page configuration. See the widget table below for selected options. |
 | `auth` | object | Authentication and origin restrictions for agent access |
 | `call_limits` | object | Concurrency and daily usage limits |
+| `queueing` | object | Concurrency wait queue configuration |
 | `guardrails` | object | Built-in safety and policy controls for agent interactions |
 | `privacy` | object | Recording, retention, and conversation history redaction settings |
 | `trust_context` | string | Trust classification for the agent: `unknown`, `low`, or `high` |
@@ -294,6 +299,13 @@ platform_settings={
 | `agent_concurrency_limit` | int | Max simultaneous conversations (default: -1, unlimited) |
 | `daily_limit` | int | Max conversations per day (default: 100000) |
 | `bursting_enabled` | bool | Allow exceeding limits at 2x cost (default: true) |
+
+### queueing
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `enabled` | bool | Whether to hold callers in a wait queue when the agent's concurrency limit is reached (default: false) |
+| `wait_timeout_seconds` | int | Maximum time in seconds to hold callers in the wait queue, up to 1,800 (default: 180) |
 
 ### guardrails
 
@@ -645,7 +657,7 @@ curl -X PATCH "https://api.elevenlabs.io/v1/convai/agents/your-agent-id" \
 | `conversation_config.asr` | `quality`, `provider`, `keywords`, `user_input_audio_format` |
 | `conversation_config.turn` | `turn_timeout`, `turn_eagerness`, `silence_end_call_timeout`, `turn_model`, `interruption_ignore_terms`, `interruption_ignore_term_languages`, `merge_with_default_ignore_terms`, `transcribe_on_disabled_interruptions`, `soft_timeout_config` |
 | `conversation_config.conversation` | `max_duration_seconds`, `text_only`, `monitoring_enabled`, `background_sound` |
-| `platform_settings` | `summary_language`, `auto_translate_transcript_to_app_language`, `analysis_items`, `guardrails`, `privacy`, `topic_discovery`, `sentiment_analysis`, `alerting` |
+| `platform_settings` | `summary_language`, `auto_translate_transcript_to_app_language`, `analysis_items`, `guardrails`, `privacy`, `queueing`, `topic_discovery`, `sentiment_analysis`, `alerting` |
 | `platform_settings.widget` | `dismissible`, `show_agent_status`, `show_conversation_id`, `strip_audio_tags`, `syntax_highlight_theme` |
 | `platform_settings.auth` | `enable_auth`, `allowlist` |
 | `platform_settings.call_limits` | `agent_concurrency_limit`, `daily_limit`, `bursting_enabled` |
